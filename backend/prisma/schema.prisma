@@ -1,0 +1,307 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== Organizations & Users ====================
+
+model Organization {
+  id                    String   @id @default(uuid())
+  name                  String
+  slug                  String   @unique
+  logoUrl               String?  @map("logo_url")
+  billingEmail          String?  @map("billing_email")
+  stripeCustomerId      String?  @map("stripe_customer_id")
+  stripeSubscriptionId  String?  @map("stripe_subscription_id")
+  subscriptionPlan      String   @default("free") @map("subscription_plan")
+  subscriptionStatus    String   @default("active") @map("subscription_status")
+  maxPrompts            Int      @default(100) @map("max_prompts")
+  maxUsers              Int      @default(5) @map("max_users")
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+  deletedAt             DateTime? @map("deleted_at")
+
+  users     User[]
+  projects  Project[]
+  apiKeys   ApiKey[]
+
+  @@map("organizations")
+}
+
+model User {
+  id              String    @id @default(uuid())
+  organizationId  String?   @map("organization_id")
+  email           String    @unique
+  passwordHash    String?   @map("password_hash")
+  firstName       String?   @map("first_name")
+  lastName        String?   @map("last_name")
+  avatarUrl       String?   @map("avatar_url")
+  role            String    @default("member")
+  oauthGoogleId   String?   @map("oauth_google_id")
+  oauthGithubId   String?   @map("oauth_github_id")
+  emailVerified   Boolean   @default(false) @map("email_verified")
+  lastLoginAt     DateTime? @map("last_login_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  organization  Organization? @relation(fields: [organizationId], references: [id])
+  projects      Project[]
+  prompts       Prompt[]
+  phylogenyTrees PhylogenyTree[]
+  hybrids       Hybrid[]
+  testCases     TestCase[]
+  testRuns      TestRun[]
+  apiKeys       ApiKey[]
+
+  @@map("users")
+}
+
+// ==================== Projects ====================
+
+model Project {
+  id              String    @id @default(uuid())
+  organizationId  String    @map("organization_id")
+  name            String
+  description     String?
+  createdById     String?   @map("created_by")
+  isPublic        Boolean   @default(false) @map("is_public")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  organization    Organization @relation(fields: [organizationId], references: [id])
+  createdBy       User?        @relation(fields: [createdById], references: [id])
+  prompts         Prompt[]
+  phylogenyTrees  PhylogenyTree[]
+  hybrids         Hybrid[]
+  testCases       TestCase[]
+  testRuns        TestRun[]
+
+  @@map("projects")
+}
+
+// ==================== Prompts & Phylogeny ====================
+
+model Prompt {
+  id              String    @id @default(uuid())
+  projectId       String    @map("project_id")
+  parentId        String?   @map("parent_id")
+  version         Int       @default(1)
+  title           String
+  content         String
+  description     String?
+  dnaFingerprint  String    @map("dna_fingerprint")
+  embedding       String?   // Stored as JSON string
+  temperature     Decimal   @default(1.0)
+  maxTokens       Int       @default(2048) @map("max_tokens")
+  model           String    @default("gpt-4")
+  createdById     String?   @map("created_by")
+  isArchived      Boolean   @default(false) @map("is_archived")
+  isFossil        Boolean   @default(false) @map("is_fossil")
+  fossilizedAt    DateTime? @map("fossilized_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  project         Project         @relation(fields: [projectId], references: [id])
+  parent          Prompt?         @relation("PromptLineage", fields: [parentId], references: [id])
+  children        Prompt[]        @relation("PromptLineage")
+  createdBy       User?           @relation(fields: [createdById], references: [id])
+  phylogenyNodes  PhylogenyNode[]
+  mutationsChild  Mutation[]      @relation("MutationChild")
+  mutationsParent Mutation[]      @relation("MutationParent")
+  fitnessMetrics  FitnessMetric[]
+  hybridsParentA  Hybrid[]        @relation("HybridParentA")
+  hybridsParentB  Hybrid[]        @relation("HybridParentB")
+  hybridOffspring Hybrid[]        @relation("HybridOffspring")
+
+  @@map("prompts")
+}
+
+model PhylogenyTree {
+  id                 String          @id @default(uuid())
+  projectId          String          @map("project_id")
+  name               String
+  description        String?
+  algorithm          String          @default("upgma")
+  rootNodeId         String?         @map("root_node_id")
+  nodeCount          Int             @default(0) @map("node_count")
+  lastRecalculatedAt DateTime?       @map("last_recalculated_at")
+  createdById        String?         @map("created_by")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  project         Project         @relation(fields: [projectId], references: [id])
+  createdBy       User?           @relation(fields: [createdById], references: [id])
+  rootNode        PhylogenyNode?  @relation(fields: [rootNodeId], references: [id])
+  nodes           PhylogenyNode[]
+
+  @@map("phylogeny_trees")
+}
+
+model PhylogenyNode {
+  id            String   @id @default(uuid())
+  projectId     String   @map("project_id")
+  promptId      String   @map("prompt_id")
+  treeId        String?  @map("tree_id")
+  parentNodeId  String?  @map("parent_node_id")
+  depth         Int
+  branchLength  Decimal  @map("branch_length")
+  fitnessScore  Decimal? @map("fitness_score")
+  mutationCount Int      @default(0) @map("mutation_count")
+  nodeMetadata  Json     @default("{}") @map("node_metadata")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  project     Project          @relation(fields: [projectId], references: [id])
+  prompt      Prompt           @relation(fields: [promptId], references: [id])
+  tree        PhylogenyTree?   @relation(fields: [treeId], references: [id])
+  parentNode  PhylogenyNode?   @relation("NodeHierarchy", fields: [parentNodeId], references: [id])
+  children    PhylogenyNode[]  @relation("NodeHierarchy")
+
+  @@map("phylogeny_nodes")
+}
+
+// ==================== Mutations & Fitness ====================
+
+model Mutation {
+  id               String   @id @default(uuid())
+  promptId         String   @map("prompt_id")
+  parentPromptId   String   @map("parent_prompt_id")
+  mutationType     String   @map("mutation_type")
+  positionStart    Int?     @map("position_start")
+  positionEnd      Int?     @map("position_end")
+  originalText     String?  @map("original_text")
+  mutatedText      String?  @map("mutated_text")
+  semanticDistance Decimal? @map("semantic_distance")
+  editDistance     Int?     @map("edit_distance")
+  detectedAt       DateTime @default(now()) @map("detected_at")
+
+  prompt        Prompt @relation("MutationChild", fields: [promptId], references: [id])
+  parentPrompt  Prompt @relation("MutationParent", fields: [parentPromptId], references: [id])
+
+  @@map("mutations")
+}
+
+model FitnessMetric {
+  id          String   @id @default(uuid())
+  promptId    String   @map("prompt_id")
+  metricName  String   @map("metric_name")
+  score       Decimal
+  testCaseId  String?  @map("test_case_id")
+  testRunId   String?  @map("test_run_id")
+  modelUsed   String?  @map("model_used")
+  latencyMs   Int?     @map("latency_ms")
+  tokenCount  Int?     @map("token_count")
+  recordedAt  DateTime @default(now()) @map("recorded_at")
+
+  prompt    Prompt     @relation(fields: [promptId], references: [id])
+  testCase  TestCase?  @relation(fields: [testCaseId], references: [id])
+  testRun   TestRun?   @relation(fields: [testRunId], references: [id])
+
+  @@map("fitness_metrics")
+}
+
+// ==================== Hybridization ====================
+
+model Hybrid {
+  id                   String   @id @default(uuid())
+  projectId            String   @map("project_id")
+  parentAId            String   @map("parent_a_id")
+  parentBId            String   @map("parent_b_id")
+  offspringPromptId    String?  @map("offspring_prompt_id")
+  hybridizationMethod  String   @map("hybridization_method")
+  crossoverPoints      Int[]
+  weights              Decimal[]
+  fitnessImprovement   Decimal? @map("fitness_improvement")
+  createdById          String?  @map("created_by")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  project          Project @relation(fields: [projectId], references: [id])
+  parentA          Prompt  @relation("HybridParentA", fields: [parentAId], references: [id])
+  parentB          Prompt  @relation("HybridParentB", fields: [parentBId], references: [id])
+  offspringPrompt  Prompt? @relation("HybridOffspring", fields: [offspringPromptId], references: [id])
+  createdBy        User?   @relation(fields: [createdById], references: [id])
+
+  @@map("hybrids")
+}
+
+// ==================== Testing ====================
+
+model TestCase {
+  id                   String   @id @default(uuid())
+  projectId            String   @map("project_id")
+  name                 String
+  inputVariables       Json     @map("input_variables")
+  expectedOutput       String?  @map("expected_output")
+  evaluationCriteria   Json?    @map("evaluation_criteria")
+  createdById          String?  @map("created_by")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  project         Project         @relation(fields: [projectId], references: [id])
+  createdBy       User?           @relation(fields: [createdById], references: [id])
+  fitnessMetrics  FitnessMetric[]
+  testRuns        TestRunTestCase[]
+
+  @@map("test_cases")
+}
+
+model TestRun {
+  id            String    @id @default(uuid())
+  projectId     String    @map("project_id")
+  name          String?
+  promptIds     String[]  @map("prompt_ids")
+  testCaseIds   String[]  @map("test_case_ids")
+  status        String    @default("pending")
+  startedAt     DateTime? @map("started_at")
+  completedAt   DateTime? @map("completed_at")
+  createdById   String?   @map("created_by")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  project         Project         @relation(fields: [projectId], references: [id])
+  createdBy       User?           @relation(fields: [createdById], references: [id])
+  fitnessMetrics  FitnessMetric[]
+  testCases       TestRunTestCase[]
+
+  @@map("test_runs")
+}
+
+model TestRunTestCase {
+  testRunId   String @map("test_run_id")
+  testCaseId  String @map("test_case_id")
+
+  testRun   TestRun  @relation(fields: [testRunId], references: [id])
+  testCase  TestCase @relation(fields: [testCaseId], references: [id])
+
+  @@id([testRunId, testCaseId])
+  @@map("test_run_test_cases")
+}
+
+// ==================== API Keys ====================
+
+model ApiKey {
+  id              String    @id @default(uuid())
+  organizationId  String    @map("organization_id")
+  name            String
+  keyHash         String    @unique @map("key_hash")
+  keyPrefix       String    @map("key_prefix")
+  permissions     Json      @default("""["read"]""")
+  lastUsedAt      DateTime? @map("last_used_at")
+  expiresAt       DateTime? @map("expires_at")
+  createdById     String?   @map("created_by")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  revokedAt       DateTime? @map("revoked_at")
+
+  organization  Organization @relation(fields: [organizationId], references: [id])
+  createdBy     User?        @relation(fields: [createdById], references: [id])
+
+  @@map("api_keys")
+}
