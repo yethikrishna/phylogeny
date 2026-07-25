@@ -1,237 +1,174 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/PKief/vscode-material-icon-theme/main/icons/dna.svg" width="80" height="80" alt="DNA Icon">
-  
-  # MYND Prompt Phylogeny
 
-  **Evolutionary Intelligence for Prompt Engineering**
+<h1>🧬 MYND Prompt Phylogeny</h1>
 
-  [![CI/CD](https://github.com/mynd-ai/phylogeny/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/mynd-ai/phylogeny/actions)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
+<p><strong>Evolutionary Intelligence for Prompt Engineering</strong></p>
 
-  ---
+<p>
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square) ![MYND](https://img.shields.io/badge/MYND-Ecosystem-6366f1?style=flat-square) ![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
+</p>
 
-  **Track, analyze, and evolve your prompts with phylogenetic intelligence**
+<p><em>MYND Prompt Phylogeny — Track the evolutionary lineage of AI prompts across generations</em></p>
 
-  🧬 [Features](#features) • 🚀 [Quick Start](#quick-start) • 📚 [Documentation](#documentation) • 🤝 [Contributing](#contributing)
 </div>
 
 ---
 
-## 🌟 Overview
-
-MYND Prompt Phylogeny applies evolutionary biology principles to prompt engineering. Just as biologists trace the evolutionary history of species, MYND helps you track the lineage, mutations, and fitness of your AI prompts across their lifecycle.
-
-### The Phylogeny Approach
-
-| Biological Concept | Prompt Engineering Equivalent |
-|-------------------|-------------------------------|
-| **DNA** | Semantic embedding fingerprint |
-| **Mutation** | Prompt text modifications |
-| **Fitness** | Task performance metrics |
-| **Phylogenetic Tree** | Prompt evolutionary relationships |
-| **Hybridization** | Cross-breeding high-performing prompts |
-| **Convergent Evolution** | Independent prompts reaching similar solutions |
+> **Part of the [MYND AI Ecosystem](https://github.com/yethikrishna/mynd-platform)** — A 7-layer architecture for next-generation AI agent systems.
+>
+> [![MYND Ecosystem](https://img.shields.io/badge/MYND-Ecosystem-6366f1?style=for-the-badge)](https://github.com/yethikrishna/mynd-platform)
 
 ---
 
-## ✨ Features
+## Overview
 
-### 🧬 Core Phylogeny Engine
-- **DNA Fingerprinting**: Semantic embedding-based unique identification for every prompt
-- **Mutation Detection**: Automatic detection and classification of prompt changes
-- **Fitness Scoring**: Multi-dimensional performance evaluation (accuracy, relevance, coherence, creativity, speed)
-- **Phylogenetic Tree Construction**: UPGMA & Neighbor-Joining algorithms for evolutionary trees
-- **Hybridization Engine**: Semantic blending of prompts to create superior offspring
-- **Convergent Evolution Detection**: Identify prompts that independently arrived at similar solutions
+**phylogeny** is the core evolutionary engine repository for MYND Prompt Phylogeny — a system that applies biological phylogenetics to AI prompt engineering. This repository contains the primary backend services, Kubernetes deployment configurations, and database schemas that power prompt lineage tracking, mutation, selection, and fitness evaluation across generations.
 
-### 🎯 Interactive Visualization
-- **D3.js Phylogeny Tree Viewer**: Zoom, pan, and explore prompt evolutionary relationships
-- **Fitness Color Coding**: Visualize performance across the evolutionary tree
-- **Time-lapse Animation**: Watch your prompts evolve over time
-- **Semantic Diff Viewer**: Compare prompt versions side-by-side
+Whereas the `mynd-prompt-phylogeny` repository focuses on the full-stack monorepo with frontend tooling, this repo houses the hardened API server, production database schema, and Kubernetes infrastructure for deploying prompt phylogeny at scale.
 
-### 🏗️ Enterprise Architecture
-- **Fastify + TypeScript Backend**: High-performance, type-safe API server
-- **SvelteKit 2.x Frontend**: Modern, reactive user interface
-- **PostgreSQL + pgvector**: Relational database with vector similarity search
-- **Redis Caching**: Lightning-fast response times
-- **TimescaleDB**: Time-series fitness history tracking
-- **Docker + Kubernetes**: Production-grade container orchestration
-- **GitHub Actions CI/CD**: Automated testing, security scanning, and deployment
+## Features
 
-### 🔐 Enterprise Features
-- **JWT + OAuth Authentication**: Secure login with Google, GitHub, or email
-- **RBAC Authorization**: Granular permission control
-- **Stripe Billing**: Usage-based subscription management
-- **Rate Limiting**: API protection and abuse prevention
-- **Audit Logging**: Complete activity tracking
+- 🌳 **Phylogenetic Engine** — Core algorithms for building and traversing prompt evolutionary trees
+- 🧬 **Mutation Operators** — Crossover, point mutation, insertion, deletion, and prompt recombination
+- 📊 **Fitness Evaluation Pipeline** — Multi-objective fitness scoring with configurable metrics
+- 🗄️ **Production Database Schema** — Prisma schema optimized for lineage queries with PostgreSQL
+- ☸️ **Kubernetes Deployment** — K8s manifests for scalable, production-grade deployments
+- 🔐 **Enterprise Auth** — JWT authentication with bcrypt password hashing and rate limiting
+- 📖 **Auto-Generated API Docs** — Swagger/OpenAPI documentation via @fastify/swagger-ui
+- 🔌 **Plugin Architecture** — Fastify plugin system for extensible route registration
+- 🐳 **Docker Compose Stack** — One-command local development with all services
+- 🧠 **Vector Search** — ChromaDB integration for semantic prompt retrieval and lineage queries
 
----
+## MYND 7-Layer Architecture
 
-## 🚀 Quick Start
+This repository powers **Layer 3 — Cognitive Infrastructure** of the MYND ecosystem:
+
+```
+Layer 7: Application    → mynd-platform
+Layer 6: Skills         → mynd-skill-forge
+Layer 5: Decisions      → mynd-decision-paleontology
+Layer 4: Knowledge      → mynd-knowledge-paleontology
+Layer 3: Cognition  ██→ THIS REPO: Prompt Phylogeny Engine
+Layer 2: Models         → mynd-model-holography, mynd-model-arena
+Layer 1: Synchronization→ mynd-synchron
+Layer 0: Foundation     → mynd-agent-replay
+```
+
+**Role:** This is the hardened production engine that powers prompt evolution. It provides the APIs consumed by the full-stack client and other MYND layers.
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| **Backend** | Node.js, Fastify, TypeScript, Prisma ORM |
+| **Frontend** | Svelte, TypeScript, D3.js, Lucide Svelte |
+| **Database** | PostgreSQL, ChromaDB (vector store) |
+| **Auth** | JWT, bcryptjs, @fastify/jwt |
+| **API Docs** | Swagger / OpenAPI 3.0 |
+| **Infra** | Kubernetes (k8s/), Docker Compose |
+| **Security** | @fastify/helmet, @fastify/cors, @fastify/rate-limit |
+
+## Quick Start
 
 ### Prerequisites
-- Docker & Docker Compose
-- Node.js 20+
-- OpenAI API Key (for embeddings)
 
-### One-Command Setup
+- Node.js 18+
+- Docker & Docker Compose
+- kubectl (for K8s deployment)
+- PostgreSQL 15+
+
+### Local Development
 
 ```bash
-# Clone the repository
-git clone https://github.com/mynd-ai/phylogeny.git
+# Clone
+git clone https://github.com/yethikrishna/phylogeny.git
 cd phylogeny
 
-# Configure environment
+# Environment setup
 cp .env.example .env
-# Edit .env with your OPENAI_API_KEY
+# Configure DATABASE_URL, JWT_SECRET, REDIS_URL, CHROMADB_URL
 
-# Start the entire stack
+# Start services
 docker-compose up -d
+
+# Install backend dependencies
+cd backend && npm install && npx prisma migrate dev && cd ..
+
+# Install frontend dependencies
+cd frontend && npm install && cd ..
+
+# Start dev servers
+npm run dev
 ```
 
-### Access the Platform
-- **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:8080
-- **API Documentation**: http://localhost:8080/docs
-
-### Local Development Setup
+### Kubernetes Deployment
 
 ```bash
-# Backend
-cd backend
-npm install
-npm run prisma:generate
-npm run dev
-
-# Frontend (new terminal)
-cd frontend
-npm install
-npm run dev
+cd k8s
+kubectl apply -f namespace.yml
+kubectl apply -f deployment.yml
+kubectl apply -f service.yml
 ```
 
----
+See [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) for schema details.
 
-## 📚 Documentation
-
-### Core Documentation
-- **[ARCHITECTURE.md](./ARCHITECTURE.md)**: 7-layer system architecture design
-- **[DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md)**: Complete database schema with 12+ models
-- **[API.md](./API.md)**: 33+ REST API endpoints documentation
-- **[USER_GUIDE.md](./USER_GUIDE.md)**: User manual and best practices
-- **[DEVELOPER_GUIDE.md](./DEVELOPER_GUIDE.md)**: Developer setup and contribution guide
-- **[DEPLOYMENT.md](./DEPLOYMENT.md)**: Production deployment instructions
-
-### Key Concepts
-
-#### Prompt DNA Fingerprinting
-Every prompt is assigned a unique DNA fingerprint based on its semantic embedding. This allows:
-- Precise duplicate detection
-- Lineage tracking across versions
-- Semantic similarity search
-
-#### Fitness Assessment
-Prompts are evaluated across 5 dimensions:
-| Metric | Weight | Description |
-|--------|--------|-------------|
-| Accuracy | 35% | Correctness of outputs |
-| Relevance | 25% | Alignment with intent |
-| Coherence | 20% | Logical consistency |
-| Creativity | 10% | Novelty of approach |
-| Speed | 10% | Response time efficiency |
-
----
-
-## 🏛️ System Architecture
+## Project Structure
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│  Layer 7: Infrastructure & Monitoring                          │
-│  Prometheus + Grafana + ELK + Jaeger                            │
-├─────────────────────────────────────────────────────────────────┤
-│  Layer 6: Persistence                                           │
-│  PostgreSQL + pgvector • Redis • TimescaleDB                    │
-├─────────────────────────────────────────────────────────────────┤
-│  Layer 5: Data Access                                           │
-│  Prisma ORM • Repository Pattern • CQRS                         │
-├─────────────────────────────────────────────────────────────────┤
-│  Layer 4: Phylogeny Engine                                      │
-│  Tree Construction • DNA Fingerprinting • Fitness • Hybrid      │
-├─────────────────────────────────────────────────────────────────┤
-│  Layer 3: Service Layer                                         │
-│  User • Prompt • Phylogeny • Hybrid • Analytics • Billing       │
-├─────────────────────────────────────────────────────────────────┤
-│  Layer 2: API Gateway                                           │
-│  Fastify • JWT • Rate Limiting • CORS • Helmet                  │
-├─────────────────────────────────────────────────────────────────┤
-│  Layer 1: Client Access                                         │
-│  SvelteKit SPA • CDN • PWA • D3.js Visualization               │
-└─────────────────────────────────────────────────────────────────┘
+phylogeny/
+├── backend/            # Fastify API server (phylogeny engine)
+│   ├── src/
+│   │   ├── routes/     # API routes (prompts, evolution, fitness, lineages)
+│   │   ├── services/   # Core phylogeny algorithms
+│   │   └── lib/        # Prisma, Redis, ChromaDB clients
+│   └── prisma/         # Schema & migrations
+├── frontend/           # Svelte visualization client
+│   └── src/
+├── k8s/                # Kubernetes deployment manifests
+│   ├── deployment.yml
+│   ├── service.yml
+│   └── ingress.yml
+├── skills/             # Symlinked MYND skill definitions
+├── docker-compose.yml  # Local dev stack
+├── API.md              # REST API reference
+└── DATABASE_SCHEMA.md  # Database schema documentation
 ```
 
----
+## Related MYND Projects
 
-## 🛠️ Technology Stack
+This project is part of the larger **MYND AI Ecosystem**. Explore related projects:
 
-### Backend
-- **Runtime**: Node.js 20.x
-- **Framework**: Fastify 4.x
-- **Language**: TypeScript 5.x
-- **ORM**: Prisma 5.x
-- **Auth**: JWT + OAuth2
-- **Validation**: Zod
+| Project | Description |
+|---------|-------------|
+| [mynd-platform](https://github.com/yethikrishna/mynd-platform) | The core MYND AI orchestration platform |
+| [mynd-plan](https://github.com/yethikrishna/mynd-plan) | Hierarchical planning and task decomposition |
+| [mynd-agent-replay](https://github.com/yethikrishna/mynd-agent-replay) | Agent execution replay and debugging |
+| [mynd-model-arena](https://github.com/yethikrishna/mynd-model-arena) | Model comparison and benchmarking arena |
+| [mynd-synchron](https://github.com/yethikrishna/mynd-synchron) | Real-time multi-agent synchronization |
+| [mynd-skill-forge](https://github.com/yethikrishna/mynd-skill-forge) | AI skill creation and management platform |
+| [mynd-decision-paleontology](https://github.com/yethikrishna/mynd-decision-paleontology) | Decision forensics for AI agents |
+| [mynd-knowledge-paleontology](https://github.com/yethikrishna/mynd-knowledge-paleontology) | Knowledge lineage and origin tracking |
 
-### Frontend
-- **Framework**: SvelteKit 2.x
-- **Styling**: Tailwind CSS 3.x
-- **Visualization**: D3.js 7.x
-- **Icons**: Lucide Svelte
+## Contributing
 
-### Data Layer
-- **Primary Database**: PostgreSQL 16 + pgvector
-- **Caching**: Redis 7.x
-- **Time-Series**: TimescaleDB
-- **Vector Search**: Built-in pgvector HNSW indexes
+1. Fork and clone the repository
+2. Create a feature branch
+3. Add tests for new functionality
+4. Ensure all existing tests pass
+5. Submit a pull request with a clear description
 
-### DevOps
-- **Containerization**: Docker + BuildKit
-- **Orchestration**: Kubernetes
-- **CI/CD**: GitHub Actions
-- **Security**: Trivy + npm audit
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 📊 Project Stats
-
-- **50+** Source files
-- **33+** REST API endpoints
-- **12+** Database models
-- **7-Layer** System architecture
-- **100%** TypeScript coverage
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Developer Guide](./DEVELOPER_GUIDE.md) for details.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-  <strong>Built with 🧬 by the MYND Team</strong>
-  
-  **Evolution is the only constant.**
-</div>
+<!-- SEO Keywords -->
+<!--
+prompt phylogeny engine, prompt evolution API, evolutionary prompt engineering, 
+phylogenetic tree API, AI prompt lineage, Kubernetes AI deployment, Fastify Prisma API, 
+prompt mutation service, fitness evaluation pipeline, AI prompt optimization backend, 
+MYND ecosystem Layer 3, PostgreSQL Prisma prompt storage, ChromaDB semantic search, 
+Svelte D3 visualization, K8s AI infrastructure, prompt A/B testing engine, 
+LLM prompt versioning, evolutionary algorithms NLP, prompt fitness scoring
+-->
